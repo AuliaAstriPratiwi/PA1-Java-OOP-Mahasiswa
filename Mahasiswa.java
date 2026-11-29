@@ -1,11 +1,14 @@
- public class Mahasiswa {
-    // Atribut
+ import java.util.Locale;
+
+public class Mahasiswa {
+
+    // Atribut dibuat private (enkapsulasi)
     private String nama;
     private String nim;
     private String jurusan;
-    private double ipk; // Enkapsulasi: private
+    private double ipk;
 
-    // Constructor
+    // Constructor: menginisialisasi data mahasiswa
     public Mahasiswa(String nama, String nim, String jurusan, double ipk) {
         this.nama = nama;
         this.nim = nim;
@@ -13,50 +16,55 @@
         this.ipk = ipk;
     }
 
-    // Getter dan Setter untuk IPK
-    public double getIpk() {
-        return ipk;
-    }
+    // Getter
+    public String getNama() { return nama; }
+    public String getNim() { return nim; }
+    public String getJurusan() { return jurusan; }
+    public double getIpk() { return ipk; }
 
+    // Setter IPK (validasi: IPK harus 0.00 - 4.00)
     public void setIpk(double ipk) {
-        this.ipk = ipk;
+        if (ipk >= 0.0 && ipk <= 4.0) {
+            this.ipk = ipk;
+        } else {
+            System.out.println("IPK tidak valid! Harus antara 0.00 - 4.00");
+        }
     }
 
-    // Method untuk menampilkan info mahasiswa
+    // Method untuk menampilkan data mahasiswa
     public void tampilkanInfo() {
         System.out.println("Nama: " + nama);
         System.out.println("NIM: " + nim);
         System.out.println("Jurusan: " + jurusan);
-        System.out.println("IPK: " + ipk);
-        System.out.println("Status Kelulusan: " + cekKelulusan());
-        System.out.println("Predikat: " + hitungPredikat());
-        System.out.println("--------------------------");
+        System.out.println(String.format(Locale.US, "IPK: %.2f", ipk));
     }
 
-    // Method cek kelulusan (Soal 2)
-    public String cekKelulusan() {
+    // Method untuk menampilkan status kelulusan
+    public void cekKelulusan() {
         if (ipk >= 3.00) {
-            return "Lulus";
+            System.out.println("Status: Lulus");
         } else {
-            return "Belum Lulus";
+            System.out.println("Status: Belum Lulus");
         }
     }
 
-    // Method update IPK (Soal 2)
+    // Method untuk memperbarui IPK mahasiswa
     public void updateIpk(double ipkBaru) {
-        this.ipk = ipkBaru;
+        setIpk(ipkBaru);
     }
 
-    // Method hitung predikat (Soal 3)
-    public String hitungPredikat() {
+    // Method untuk menentukan dan menampilkan predikat akademik
+    public void hitungPredikat() {
+        String predikat;
         if (ipk >= 3.75) {
-            return "Dengan Pujian";
+            predikat = "Dengan Pujian";
         } else if (ipk >= 3.50) {
-            return "Sangat Memuaskan";
+            predikat = "Sangat Memuaskan";
         } else if (ipk >= 3.00) {
-            return "Memuaskan";
+            predikat = "Memuaskan";
         } else {
-            return "Perlu Perbaikan";
+            predikat = "Perlu Perbaikan";
         }
+        System.out.println("Predikat: " + predikat);
     }
 }
